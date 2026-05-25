@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Med School Tracker 2028 — India</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --bg3: #16161f;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #f0f0f5;
+  --text2: #9090a8;
+  --text3: #5a5a72;
+  --accent: #6c63ff;
+  --accent2: #a78bfa;
+  --green: #22c55e;
+  --green-bg: rgba(34,197,94,0.1);
+  --amber: #f59e0b;
+  --amber-bg: rgba(245,158,11,0.1);
+  --red: #ef4444;
+  --red-bg: rgba(239,68,68,0.1);
+  --blue: #3b82f6;
+  --blue-bg: rgba(59,130,246,0.1);
+  --teal: #14b8a6;
+  --teal-bg: rgba(20,184,166,0.1);
+  --pink: #ec4899;
+  --pink-bg: rgba(236,72,153,0.1);
+  --aus: #f59e0b;
+  --uk: #3b82f6;
+  --usa: #ef4444;
+  --profile: #22c55e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.6; min-height: 100vh; }
+
+/* NAV */
+.topnav { position: sticky; top: 0; z-index: 100; background: rgba(10,10,15,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0; padding: 0 24px; }
+.nav-logo { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--text); padding: 14px 0; margin-right: 24px; white-space: nowrap; }
+.nav-logo span { color: var(--accent2); }
+.nav-tabs { display: flex; gap: 0; flex: 1; overflow-x: auto; }
+.nav-tab { padding: 14px 18px; font-size: 13px; font-weight: 500; cursor: pointer; color: var(--text3); border-bottom: 2px solid transparent; white-space: nowrap; transition: all 0.2s; user-select: none; }
+.nav-tab:hover { color: var(--text2); }
+.nav-tab.active { color: var(--text); border-bottom-color: var(--accent); }
+.nav-tab.t-aus.active { border-bottom-color: var(--aus); color: var(--aus); }
+.nav-tab.t-uk.active { border-bottom-color: var(--uk); color: var(--uk); }
+.nav-tab.t-usa.active { border-bottom-color: var(--usa); color: var(--usa); }
+.nav-tab.t-profile.active { border-bottom-color: var(--profile); color: var(--profile); }
+.progress-pill { margin-left: auto; background: var(--bg3); border: 1px solid var(--border2); border-radius: 20px; padding: 6px 14px; font-size: 12px; color: var(--text2); white-space: nowrap; }
+.progress-pill span { color: var(--accent2); font-weight: 600; }
+
+/* MAIN */
+main { max-width: 1100px; margin: 0 auto; padding: 32px 24px 80px; }
+.section { display: none; }
+.section.active { display: block; }
+
+/* OVERVIEW HEADER */
+.overview-hero { background: linear-gradient(135deg, #0e0e1a 0%, #131328 50%, #0e1420 100%); border: 1px solid var(--border2); border-radius: 16px; padding: 32px; margin-bottom: 24px; position: relative; overflow: hidden; }
+.overview-hero::before { content: ''; position: absolute; top: -60px; right: -60px; width: 220px; height: 220px; background: radial-gradient(circle, rgba(108,99,255,0.15) 0%, transparent 70%); pointer-events: none; }
+.hero-title { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--text); margin-bottom: 6px; }
+.hero-sub { font-size: 13px; color: var(--text2); }
+.hero-sub span { color: var(--accent2); font-weight: 500; }
+.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 24px; }
+.stat-card { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.stat-val { font-size: 26px; font-weight: 600; color: var(--text); }
+.stat-label { font-size: 11px; color: var(--text3); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+.stat-sub { font-size: 12px; color: var(--text2); margin-top: 4px; }
+
+/* TIMELINE */
+.tl-wrap { position: relative; padding-left: 28px; }
+.tl-wrap::before { content: ''; position: absolute; left: 6px; top: 8px; bottom: 0; width: 1px; background: var(--border2); }
+.tl-item { position: relative; margin-bottom: 6px; }
+.tl-dot { position: absolute; left: -25px; top: 6px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--bg3); }
+.tl-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; display: flex; align-items: flex-start; gap: 12px; transition: border-color 0.2s; }
+.tl-card:hover { border-color: var(--border2); }
+.tl-date { font-size: 11px; font-weight: 600; color: var(--text3); min-width: 110px; padding-top: 1px; letter-spacing: 0.3px; }
+.tl-content { flex: 1; }
+.tl-title { font-size: 13px; font-weight: 500; color: var(--text); }
+.tl-note { font-size: 11px; color: var(--text3); margin-top: 2px; }
+.tl-badges { display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap; }
+
+/* BADGES */
+.badge { display: inline-block; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 20px; letter-spacing: 0.3px; }
+.b-red { background: var(--red-bg); color: var(--red); border: 1px solid rgba(239,68,68,0.2); }
+.b-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.2); }
+.b-green { background: var(--green-bg); color: var(--green); border: 1px solid rgba(34,197,94,0.2); }
+.b-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid rgba(59,130,246,0.2); }
+.b-purple { background: rgba(108,99,255,0.12); color: var(--accent2); border: 1px solid rgba(108,99,255,0.25); }
+.b-teal { background: var(--teal-bg); color: var(--teal); border: 1px solid rgba(20,184,166,0.2); }
+.b-pink { background: var(--pink-bg); color: var(--pink); border: 1px solid rgba(236,72,153,0.2); }
+.b-gray { background: rgba(255,255,255,0.05); color: var(--text2); border: 1px solid var(--border); }
+
+/* SECTION HEADINGS */
+.sec-title { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--text); margin: 32px 0 16px; display: flex; align-items: center; gap: 10px; }
+.sec-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.sec-subtitle { font-size: 12px; color: var(--text2); margin: -10px 0 16px; }
+
+/* UNI CARDS */
+.uni-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.uni-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: border-color 0.2s; }
+.uni-card:hover { border-color: var(--border2); }
+.uni-card-head { padding: 16px 18px 12px; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; gap: 12px; }
+.uni-num { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.uni-name { font-size: 14px; font-weight: 600; color: var(--text); }
+.uni-prog { font-size: 11px; color: var(--text3); margin-top: 1px; }
+.uni-body { padding: 14px 18px; }
+.uni-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+.uni-row:last-child { border-bottom: none; }
+.uni-key { color: var(--text3); }
+.uni-val { color: var(--text); font-weight: 500; text-align: right; }
+.uni-link { color: var(--accent2); font-size: 11px; text-decoration: none; }
+.uni-link:hover { text-decoration: underline; }
+.deadline-big { font-size: 16px; font-weight: 700; }
+
+/* CHECKLISTS */
+.checklist-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
+.checklist-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.checklist-prog { font-size: 11px; color: var(--text3); margin-left: auto; }
+.cl-item { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--border); cursor: pointer; user-select: none; }
+.cl-item:last-child { border-bottom: none; }
+.cl-item:hover { opacity: 0.85; }
+.cl-box { width: 16px; height: 16px; border: 1.5px solid var(--border2); border-radius: 4px; flex-shrink: 0; margin-top: 2px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+.cl-item.done .cl-box { background: var(--green); border-color: var(--green); }
+.cl-item.done .cl-box::after { content: '✓'; font-size: 10px; color: #000; font-weight: 700; }
+.cl-item.done .cl-text { text-decoration: line-through; color: var(--text3); }
+.cl-text { font-size: 12px; color: var(--text); flex: 1; }
+.cl-sub { font-size: 11px; color: var(--text3); margin-top: 1px; }
+.cl-badge { flex-shrink: 0; }
+.prog-bar { height: 4px; background: var(--border); border-radius: 2px; margin: 8px 0 0; overflow: hidden; }
+.prog-fill { height: 100%; background: var(--green); border-radius: 2px; transition: width 0.3s; }
+
+/* INFO BOXES */
+.info-box { border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; font-size: 12px; line-height: 1.6; display: flex; gap: 10px; }
+.info-box .icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+.ib-warn { background: var(--amber-bg); border: 1px solid rgba(245,158,11,0.2); color: #c97c0a; }
+.ib-info { background: var(--blue-bg); border: 1px solid rgba(59,130,246,0.2); color: #6096f5; }
+.ib-ok { background: var(--green-bg); border: 1px solid rgba(34,197,94,0.2); color: #22c55e; }
+.ib-danger { background: var(--red-bg); border: 1px solid rgba(239,68,68,0.2); color: #f87171; }
+
+/* DEADLINE TABLE */
+.dl-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.dl-table th { text-align: left; color: var(--text3); font-weight: 500; padding: 8px 12px; border-bottom: 1px solid var(--border2); font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; }
+.dl-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: top; }
+.dl-table tr:last-child td { border-bottom: none; }
+.dl-table tr:hover td { background: rgba(255,255,255,0.02); }
+.dl-table a { color: var(--accent2); text-decoration: none; font-size: 11px; }
+.dl-table a:hover { text-decoration: underline; }
+
+/* TABS INSIDE SECTION */
+.inner-tabs { display: flex; gap: 6px; margin-bottom: 20px; flex-wrap: wrap; }
+.inner-tab { padding: 7px 14px; font-size: 12px; font-weight: 500; cursor: pointer; background: var(--bg2); border: 1px solid var(--border); border-radius: 20px; color: var(--text3); transition: all 0.15s; }
+.inner-tab:hover { border-color: var(--border2); color: var(--text2); }
+.inner-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.inner-section { display: none; }
+.inner-section.active { display: block; }
+
+/* COUNTDOWN CARDS */
+.countdown-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 24px; }
+.cd-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; text-align: center; }
+.cd-days { font-size: 28px; font-weight: 700; }
+.cd-label { font-size: 10px; color: var(--text3); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+.cd-event { font-size: 12px; color: var(--text2); margin-top: 4px; }
+
+/* PHASE BANDS */
+.phases { display: flex; gap: 0; border-radius: 8px; overflow: hidden; margin-bottom: 8px; height: 8px; }
+.phase-seg { flex: 1; }
+
+/* GRID HELPERS */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+/* USA CARDS */
+.usa-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 10px; }
+.usa-head { padding: 12px 16px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); cursor: pointer; user-select: none; }
+.usa-head:hover { background: rgba(255,255,255,0.02); }
+.usa-num2 { width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; background: var(--red-bg); color: var(--red); flex-shrink: 0; }
+.usa-name { font-size: 13px; font-weight: 600; color: var(--text); flex: 1; }
+.usa-dl { font-size: 11px; font-weight: 600; color: var(--amber); }
+.usa-arrow { font-size: 10px; color: var(--text3); transition: transform 0.2s; }
+.usa-body { padding: 12px 16px; display: none; }
+.usa-body.open { display: block; }
+
+/* PROFILE ROAD */
+.road-item { display: flex; gap: 14px; margin-bottom: 8px; }
+.road-left { display: flex; flex-direction: column; align-items: center; }
+.road-circle { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.road-line { width: 1px; flex: 1; background: var(--border2); margin: 4px auto; min-height: 20px; }
+.road-right { flex: 1; padding-bottom: 16px; }
+.road-title { font-size: 13px; font-weight: 600; color: var(--text); }
+.road-date { font-size: 11px; color: var(--text3); margin-bottom: 6px; }
+.road-desc { font-size: 12px; color: var(--text2); }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+@media (max-width: 700px) {
+  .uni-grid, .g2, .g3, .stat-row, .countdown-grid { grid-template-columns: 1fr; }
+  main { padding: 20px 16px 60px; }
+  .topnav { padding: 0 12px; }
+  .hero-title { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="nav-logo">Med<span>Track</span> 2028</div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="showTab('overview', this)">Overview</div>
+    <div class="nav-tab t-aus" onclick="showTab('australia', this)">🇦🇺 Australia</div>
+    <div class="nav-tab t-uk" onclick="showTab('uk', this)">🇬🇧 UK MBBS</div>
+    <div class="nav-tab t-usa" onclick="showTab('usa', this)">🇺🇸 USA</div>
+    <div class="nav-tab t-profile" onclick="showTab('profile', this)">Profile Building</div>
+  </div>
+  <div class="progress-pill" id="global-prog">Overall: <span id="prog-pct">0%</span></div>
+</nav>
+
+<main>
+
+<!-- ═══════════════ OVERVIEW ═══════════════ -->
+<div id="overview" class="section active">
+
+  <div class="overview-hero">
+    <div class="hero-title">Medical School Tracker — India 🇮🇳</div>
+    <div class="hero-sub">
+      Applying from Haridwar, India &nbsp;·&nbsp; <span>ISAT Test Window 3: Jul 27 – Aug 7, 2026</span> &nbsp;·&nbsp;
+      <span>UCAT UK: 3rd Week August 2026</span> &nbsp;·&nbsp; Target: <span>Feb 2028</span> (Australia) · <span>Sep 2027</span> (UK) · <span>Fall 2027</span> (USA)
+    </div>
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-val" style="color:var(--aus)">4</div>
+        <div class="stat-label">Australia Unis</div>
+        <div class="stat-sub">UNSW · UTAS · WSU · Monash</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color:var(--uk)">6</div>
+        <div class="stat-label">UK MBBS Schools</div>
+        <div class="stat-sub">Via UCAS · Deadline Oct 15 '26</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color:var(--usa)">10</div>
+        <div class="stat-label">USA Programs</div>
+        <div class="stat-sub">BS/MD · BS/DO · Pre-Med</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color:var(--profile)">7</div>
+        <div class="stat-label">Profile Activities</div>
+        <div class="stat-sub">Research · Clinical · Competitions</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box ib-danger"><div class="icon">⚠</div><div><strong>UWA Not Applicable:</strong> University of Western Australia's application closed Apr/Jun 2026 and explicitly excludes TW-3 scores for 2027 commencement. Plan UWA for 2029 entry (sit ISAT TW-1 or TW-2 in 2027).</div></div>
+  <div class="info-box ib-info"><div class="icon">ℹ</div><div><strong>UCAT for UK only:</strong> You will sit UCAT (UK consortium) in the 3rd week of August 2026 — the same test window as ISAT. UCAT ANZ is a separate test for Australia; for Australian applications you will use your ISAT score.</div></div>
+
+  <!-- COUNTDOWN -->
+  <div class="sec-title">Days Until Key Deadlines</div>
+  <div class="countdown-grid" id="countdowns"></div>
+
+  <!-- MASTER TIMELINE -->
+  <div class="sec-title">Master Timeline</div>
+  <div class="tl-wrap">
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--green)"></div>
+      <div class="tl-card">
+        <div class="tl-date">NOW – JUN 2026</div>
+        <div class="tl-content">
+          <div class="tl-title">Profile Building — Clinical, Research & Competitions</div>
+          <div class="tl-note">DOCTORS shadowing (Gurgaon) · Neuroscience research · iGEM 2026 · ICMR workshop</div>
+          <div class="tl-badges"><span class="badge b-green">Active</span><span class="badge b-teal">Clinical</span><span class="badge b-purple">Research</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--blue)"></div>
+      <div class="tl-card">
+        <div class="tl-date">MAY – JUL 2026</div>
+        <div class="tl-content">
+          <div class="tl-title">ISAT Intensive Prep + UCAT UK Prep (run simultaneously)</div>
+          <div class="tl-note">Critical Reasoning & Quantitative Reasoning overlap — prep together. UCAT: Verbal, DM, QR, AR, SJT</div>
+          <div class="tl-badges"><span class="badge b-amber">ISAT Prep</span><span class="badge b-blue">UCAT UK Prep</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--accent)"></div>
+      <div class="tl-card">
+        <div class="tl-date">12 MAY 2026</div>
+        <div class="tl-content">
+          <div class="tl-title">UCAS Hub opens + UCAT UK registration opens</div>
+          <div class="tl-note">Create UCAS account. Register for UCAT UK immediately — book early for preferred slot.</div>
+          <div class="tl-badges"><span class="badge b-blue">UK</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--accent)"></div>
+      <div class="tl-card">
+        <div class="tl-date">JUN 2026</div>
+        <div class="tl-content">
+          <div class="tl-title">Start UCAS Personal Statement drafting (all 3 sections)</div>
+          <div class="tl-note">UK PS changed in 2025: 3 separate sections, 4000 chars total. Also begin Common App essay (USA).</div>
+          <div class="tl-badges"><span class="badge b-blue">UK</span><span class="badge b-red">USA</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--accent)"></div>
+      <div class="tl-card">
+        <div class="tl-date">23 JUN 2026</div>
+        <div class="tl-content">
+          <div class="tl-title">UCAT UK Booking opens — book immediately</div>
+          <div class="tl-note">Testing window: Jul 13 – Sep 24 2026. Target 3rd week of August. Slots fill fast — wake up early on booking day.</div>
+          <div class="tl-badges"><span class="badge b-red">Book ASAP</span><span class="badge b-blue">UK</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--amber)"></div>
+      <div class="tl-card">
+        <div class="tl-date">JUL 27 – AUG 7 2026</div>
+        <div class="tl-content">
+          <div class="tl-title">🎯 SIT ISAT — Test Window 3 (online via ProctorU)</div>
+          <div class="tl-note">Register at isat.acer.org · AUD 435 fee · Target score: 170+ overall, 165+ each section</div>
+          <div class="tl-badges"><span class="badge b-amber">CRITICAL</span><span class="badge b-amber">Australia</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--blue)"></div>
+      <div class="tl-card">
+        <div class="tl-date">3RD WEEK AUG 2026</div>
+        <div class="tl-content">
+          <div class="tl-title">🎯 SIT UCAT UK (Pearson VUE test centre or remote)</div>
+          <div class="tl-note">ucat.ac.uk · £75 fee · Score used for all 4 UK medical school UCAS choices</div>
+          <div class="tl-badges"><span class="badge b-red">CRITICAL</span><span class="badge b-blue">UK</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--green)"></div>
+      <div class="tl-card">
+        <div class="tl-date">~AUG 20 2026</div>
+        <div class="tl-content">
+          <div class="tl-title">ISAT results released (~2 weeks after window)</div>
+          <div class="tl-note">Submit WSU application immediately. Prepare Monash, UTAS, UNSW apps.</div>
+          <div class="tl-badges"><span class="badge b-amber">Australia</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--red)"></div>
+      <div class="tl-card">
+        <div class="tl-date">AUG – SEP 2026</div>
+        <div class="tl-content">
+          <div class="tl-title">Submit Australia apps (WSU rolling; Monash, UTAS by Oct) + USA Common App opens Aug 1</div>
+          <div class="tl-note">Finalize UCAS PS with teacher by mid-Sep. Request teacher recommendations for USA.</div>
+          <div class="tl-badges"><span class="badge b-amber">Australia</span><span class="badge b-red">USA</span><span class="badge b-blue">UK PS Final</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--red)"></div>
+      <div class="tl-card">
+        <div class="tl-date">1 SEP 2026</div>
+        <div class="tl-content">
+          <div class="tl-title">UCAS applications can be submitted</div>
+          <div class="tl-note">Submit early — don't wait until Oct 15. Give teacher time to write reference.</div>
+          <div class="tl-badges"><span class="badge b-blue">UK</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--red)"></div>
+      <div class="tl-card">
+        <div class="tl-date">15 OCT 2026 — 18:00 UK</div>
+        <div class="tl-content">
+          <div class="tl-title">🔴 UCAS Medicine HARD DEADLINE — absolutely no exceptions</div>
+          <div class="tl-note">All 4 UK medical school choices + personal statement + teacher reference must be received</div>
+          <div class="tl-badges"><span class="badge b-red">HARD DEADLINE</span><span class="badge b-blue">UK</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--amber)"></div>
+      <div class="tl-card">
+        <div class="tl-date">~OCT 2026</div>
+        <div class="tl-content">
+          <div class="tl-title">Monash + UTAS Australia application deadlines</div>
+          <div class="tl-note">Overseas-based applicants apply directly via Monash portal. UTAS: strict, no late apps.</div>
+          <div class="tl-badges"><span class="badge b-amber">Australia</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--amber)"></div>
+      <div class="tl-card">
+        <div class="tl-date">NOV 1 2026</div>
+        <div class="tl-content">
+          <div class="tl-title">USA Early Deadlines — UMKC BA/MD · ATSU BS/DO · Baylor EA</div>
+          <div class="tl-note">UMKC supplemental also due Nov 1 (500-word essay). Baylor Early Action for scholarship consideration.</div>
+          <div class="tl-badges"><span class="badge b-red">USA</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--amber)"></div>
+      <div class="tl-card">
+        <div class="tl-date">30 NOV 2026</div>
+        <div class="tl-content">
+          <div class="tl-title">UNSW Australia HARD deadline (ISAT results must be with UNSW)</div>
+          <div class="tl-note">UC Application deadline also Nov 30 (UC Davis). Choose ISAT OR UCAT — cannot switch after lodging.</div>
+          <div class="tl-badges"><span class="badge b-amber">Australia</span><span class="badge b-red">USA</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--amber)"></div>
+      <div class="tl-card">
+        <div class="tl-date">DEC 1 2026</div>
+        <div class="tl-content">
+          <div class="tl-title">USA Regular deadlines — Texas A&M · UT Austin · UC Cincinnati · Rowan</div>
+          <div class="tl-note">UT Austin via ApplyTexas (not Common App). Texas A&M via Liaison portal.</div>
+          <div class="tl-badges"><span class="badge b-red">USA</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--teal)"></div>
+      <div class="tl-card">
+        <div class="tl-date">JAN – APR 2027</div>
+        <div class="tl-content">
+          <div class="tl-title">UK interviews · Australia interviews (Monash MMI) · USA decisions</div>
+          <div class="tl-note">Prepare MMI practice, ethical scenarios, Monash medical interview format. USA accept offers by May 1.</div>
+          <div class="tl-badges"><span class="badge b-blue">UK</span><span class="badge b-amber">Australia</span><span class="badge b-red">USA</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--green)"></div>
+      <div class="tl-card">
+        <div class="tl-date">FEB 2028</div>
+        <div class="tl-content">
+          <div class="tl-title">🎓 Australia Course Commencement</div>
+          <div class="tl-note">Begin medical degree. Apply for student visa after receiving Confirmation of Enrolment (CoE).</div>
+          <div class="tl-badges"><span class="badge b-green">Goal</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ AUSTRALIA ═══════════════ -->
+<div id="australia" class="section">
+  <div class="info-box ib-ok"><div class="icon">✓</div><div>All 4 universities are eligible via ISAT TW-3. Target Feb 2028 intake. Apply from India directly or via authorised Monash agent. CBSE/ISC accepted as Year 12 equivalent at all 4.</div></div>
+  <div class="info-box ib-danger"><div class="icon">⚠</div><div><strong>UWA EXCLUDED:</strong> Both application rounds (Apr 30 & Jun 30, 2026) have passed. ISAT TW-3 scores are explicitly not accepted for 2027 commencement. Apply UWA in Jan 2027 for 2028 commencement (sit TW-1 or TW-2 2027).</div></div>
+
+  <div class="inner-tabs">
+    <div class="inner-tab active" onclick="showInner('aus', 'unis', this)">Universities</div>
+    <div class="inner-tab" onclick="showInner('aus', 'isat-tab', this)">ISAT Prep</div>
+    <div class="inner-tab" onclick="showInner('aus', 'aus-checklist', this)">Checklists</div>
+    <div class="inner-tab" onclick="showInner('aus', 'aus-docs', this)">Documents</div>
+  </div>
+
+  <div id="aus-unis" class="inner-section active">
+    <div class="uni-grid">
+      <!-- UNSW -->
+      <div class="uni-card">
+        <div class="uni-card-head">
+          <div class="uni-num" style="background:var(--blue-bg);color:var(--blue)">1</div>
+          <div>
+            <div class="uni-name">UNSW Sydney</div>
+            <div class="uni-prog">BMed / MD · 6 years · Sydney, NSW</div>
+          </div>
+        </div>
+        <div class="uni-body">
+          <div class="uni-row"><div class="uni-key">Hard deadline</div><div class="uni-val deadline-big" style="color:var(--red)">30 Nov 2026</div></div>
+          <div class="uni-row"><div class="uni-key">Min ISAT score</div><div class="uni-val">165 overall</div></div>
+          <div class="uni-row"><div class="uni-key">Selection criteria</div><div class="uni-val">Academic + ISAT + Interview</div></div>
+          <div class="uni-row"><div class="uni-key">Apply via</div><div class="uni-val">UNSW Apply Online portal</div></div>
+          <div class="uni-row"><div class="uni-key">Test choice</div><div class="uni-val" style="color:var(--amber)">ISAT OR UCAT — pick one only</div></div>
+          <div class="uni-row"><div class="uni-key">Interviews</div><div class="uni-val">Yes — MMI/Panel</div></div>
+          <div class="uni-row"><div class="uni-key">Status</div><div><span class="badge b-green">Applications Open</span></div></div>
+          <div class="uni-row"><div class="uni-key">Links</div><div class="uni-val">
+            <a class="uni-link" href="https://www.unsw.edu.au/study/undergraduate/bachelor-of-medical-studies-doctor-of-medicine" target="_blank">Course page ↗</a> ·
+            <a class="uni-link" href="https://www.unsw.edu.au/medicine-health/study-with-us/undergraduate/applying-to-medicine/international-applicants" target="_blank">International apply ↗</a>
+          </div></div>
+        </div>
+      </div>
+      <!-- UTAS -->
+      <div class="uni-card">
+        <div class="uni-card-head">
+          <div class="uni-num" style="background:var(--teal-bg);color:var(--teal)">2</div>
+          <div>
+            <div class="uni-name">University of Tasmania (UTAS)</div>
+            <div class="uni-prog">BMedSc / MD · 5 years · Hobart, TAS</div>
+          </div>
+        </div>
+        <div class="uni-body">
+          <div class="uni-row"><div class="uni-key">Application deadline</div><div class="uni-val deadline-big" style="color:var(--red)">~Sep/Oct 2026</div></div>
+          <div class="uni-row"><div class="uni-key">STRICT policy</div><div class="uni-val" style="color:var(--red)">No late applications accepted</div></div>
+          <div class="uni-row"><div class="uni-key">Min ISAT</div><div class="uni-val">170 overall · 165 each section</div></div>
+          <div class="uni-row"><div class="uni-key">Min ATAR equiv</div><div class="uni-val">90 (check UTAS equiv. table)</div></div>
+          <div class="uni-row"><div class="uni-key">Apply via</div><div class="uni-val">UTAS International portal</div></div>
+          <div class="uni-row"><div class="uni-key">Interviews</div><div class="uni-val" style="color:var(--green)">None — ATAR + ISAT only</div></div>
+          <div class="uni-row"><div class="uni-key">Chemistry prereq</div><div class="uni-val">Required within last 5 yrs</div></div>
+          <div class="uni-row"><div class="uni-key">Links</div><div class="uni-val">
+            <a class="uni-link" href="https://www.utas.edu.au/courses/health/courses/h3x-bachelor-of-medical-science-and-doctor-of-medicine" target="_blank">Course page ↗</a> ·
+            <a class="uni-link" href="https://www.utas.edu.au/study/apply/application-dates" target="_blank">Application dates ↗</a>
+          </div></div>
+        </div>
+      </div>
+      <!-- WSU -->
+      <div class="uni-card">
+        <div class="uni-card-head">
+          <div class="uni-num" style="background:var(--pink-bg);color:var(--pink)">3</div>
+          <div>
+            <div class="uni-name">Western Sydney University (WSU)</div>
+            <div class="uni-prog">BClinSci(Med) / MD · 5 years · Campbelltown</div>
+          </div>
+        </div>
+        <div class="uni-body">
+          <div class="uni-row"><div class="uni-key">Deadline</div><div class="uni-val deadline-big" style="color:var(--green)">Rolling — Year-round</div></div>
+          <div class="uni-row"><div class="uni-key">Action</div><div class="uni-val" style="color:var(--amber)">Apply ASAP after ISAT results</div></div>
+          <div class="uni-row"><div class="uni-key">International places</div><div class="uni-val">Minimum 20 per year</div></div>
+          <div class="uni-row"><div class="uni-key">ISAT use</div><div class="uni-val">Ranking if demand exceeds places</div></div>
+          <div class="uni-row"><div class="uni-key">Apply via</div><div class="uni-val">WSU International Online Application</div></div>
+          <div class="uni-row"><div class="uni-key">Rounds</div><div class="uni-val">Multiple rounds until places fill</div></div>
+          <div class="uni-row"><div class="uni-key">Links</div><div class="uni-val">
+            <a class="uni-link" href="https://www.westernsydney.edu.au/future/study/how-to-apply/md-applicants/international-applicants" target="_blank">International apply ↗</a> ·
+            <a class="uni-link" href="https://www.westernsydney.edu.au/future/study/how-to-apply/md-applicants/important-dates-and-deadlines" target="_blank">Key dates ↗</a>
+          </div></div>
+        </div>
+      </div>
+      <!-- Monash -->
+      <div class="uni-card">
+        <div class="uni-card-head">
+          <div class="uni-num" style="background:rgba(108,99,255,0.15);color:var(--accent2)">4</div>
+          <div>
+            <div class="uni-name">Monash University</div>
+            <div class="uni-prog">BMedSc / MD · 5 years · Clayton, VIC</div>
+          </div>
+        </div>
+        <div class="uni-body">
+          <div class="uni-row"><div class="uni-key">Deadline (overseas)</div><div class="uni-val deadline-big" style="color:var(--amber)">~Oct 2026 — confirm directly</div></div>
+          <div class="uni-row"><div class="uni-key">Apply via</div><div class="uni-val">Monash Online Portal (not VTAC)</div></div>
+          <div class="uni-row"><div class="uni-key">Min ISAT</div><div class="uni-val">170 overall · 165 each section</div></div>
+          <div class="uni-row"><div class="uni-key">Selection</div><div class="uni-val">33% Year 12 + 33% ISAT + 33% MMI</div></div>
+          <div class="uni-row"><div class="uni-key">CBSE/ISC</div><div class="uni-val">Accepted — submit certified copies</div></div>
+          <div class="uni-row"><div class="uni-key">Nominate</div><div class="uni-val" style="color:var(--amber)">Select Monash on ISAT registration</div></div>
+          <div class="uni-row"><div class="uni-key">India agent</div><div class="uni-val">Authorised Monash agents available</div></div>
+          <div class="uni-row"><div class="uni-key">Links</div><div class="uni-val">
+            <a class="uni-link" href="https://www.monash.edu/medicine/som/direct-entry/international" target="_blank">Int'l medicine ↗</a> ·
+            <a class="uni-link" href="https://www.monash.edu/india" target="_blank">Monash India ↗</a> ·
+            <a class="uni-link" href="https://www.monash.edu/medicine/som/direct-entry/international/applications-fees" target="_blank">Apply & fees ↗</a>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="aus-isat-tab" class="inner-section">
+    <div class="info-box ib-info"><div class="icon">ℹ</div><div>ISAT tests Critical Reasoning (humanities passages) + Quantitative Reasoning (maths, graphs, tables). 100 MCQs in 3 hours. No negative marking. Scores valid 2 years. Scored 100–200 per section; total = average.</div></div>
+    <div class="checklist-card">
+      <div class="checklist-title">ISAT Registration Steps <span class="checklist-prog" id="isat-reg-prog">0/5 done</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="isat-reg-fill" style="width:0%"></div></div>
+      <div style="margin-top:12px">
+        <div class="cl-item" onclick="toggle(this,'isat-reg')"><div class="cl-box"></div><div><div class="cl-text">Create ACER account at registration.acer.edu.au</div><div class="cl-sub">Use name exactly as on passport</div></div><div class="cl-badge"><a href="https://registration.acer.edu.au" target="_blank" class="badge b-blue" style="text-decoration:none">Register ↗</a></div></div>
+        <div class="cl-item" onclick="toggle(this,'isat-reg')"><div class="cl-box"></div><div><div class="cl-text">Select Test Window 3 (Jul 27 – Aug 7 2026) and nominate universities</div><div class="cl-sub">Nominate Monash, UNSW, UTAS, WSU</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'isat-reg')"><div class="cl-box"></div><div><div class="cl-text">Pay AUD 435 registration fee via credit card (Visa/Mastercard)</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'isat-reg')"><div class="cl-box"></div><div><div class="cl-text">Create ProctorU account and book test session</div><div class="cl-sub">Online proctored — from home. Check technical requirements first.</div></div><div class="cl-badge"><a href="https://go.proctoru.com" target="_blank" class="badge b-blue" style="text-decoration:none">ProctorU ↗</a></div></div>
+        <div class="cl-item" onclick="toggle(this,'isat-reg')"><div class="cl-box"></div><div><div class="cl-text">Download ISAT Candidate Information Booklet and practice materials</div><div class="cl-sub"><a href="https://isat.acer.org/preparation" target="_blank" style="color:var(--accent2)">isat.acer.org/preparation ↗</a></div></div></div>
+      </div>
+    </div>
+    <div class="checklist-card">
+      <div class="checklist-title">ISAT Preparation Milestones <span class="checklist-prog" id="isat-prep-prog">0/6 done</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="isat-prep-fill" style="width:0%"></div></div>
+      <div style="margin-top:12px">
+        <div class="cl-item" onclick="toggle(this,'isat-prep')"><div class="cl-box"></div><div><div class="cl-text">Complete ACER official practice test 1 (untimed)</div><div class="cl-sub">Understand question types and stimulus format</div></div><div class="cl-badge"><span class="badge b-amber">May</span></div></div>
+        <div class="cl-item" onclick="toggle(this,'isat-prep')"><div class="cl-box"></div><div><div class="cl-text">Complete ACER official practice test 2 (timed)</div><div class="cl-sub">Identify weaker sections</div></div><div class="cl-badge"><span class="badge b-amber">Jun</span></div></div>
+        <div class="cl-item" onclick="toggle(this,'isat-prep')"><div class="cl-box"></div><div><div class="cl-text">Critical Reasoning: 4 hours/week practice — passages from science, social science, humanities</div></div><div class="cl-badge"><span class="badge b-amber">May–Jul</span></div></div>
+        <div class="cl-item" onclick="toggle(this,'isat-prep')"><div class="cl-box"></div><div><div class="cl-text">Quantitative Reasoning: graphs, tables, data interpretation drills</div></div><div class="cl-badge"><span class="badge b-amber">May–Jul</span></div></div>
+        <div class="cl-item" onclick="toggle(this,'isat-prep')"><div class="cl-box"></div><div><div class="cl-text">Full mock test under timed conditions (3hr, 100 Qs) — score 170+ target</div></div><div class="cl-badge"><span class="badge b-red">Jul Week 1</span></div></div>
+        <div class="cl-item" onclick="toggle(this,'isat-prep')"><div class="cl-box"></div><div><div class="cl-text">Final review: weaker areas only. Rest 2 days before exam.</div></div><div class="cl-badge"><span class="badge b-red">Jul Week 3</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="aus-checklist" class="inner-section">
+    <div class="checklist-card">
+      <div class="checklist-title">UNSW Application Checklist <span class="checklist-prog" id="unsw-prog">0/7 done</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="unsw-fill" style="width:0%"></div></div>
+      <div style="margin-top:12px">
+        <div class="cl-item" onclick="toggle(this,'unsw')"><div class="cl-box"></div><div><div class="cl-text">Decide: use ISAT score (not UCAT) for UNSW application</div><div class="cl-sub">Cannot switch after lodging — ISAT recommended since you're targeting 170+</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'unsw')"><div class="cl-box"></div><div><div class="cl-text">Note ISAT registration number (given at registration — needed on application form)</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'unsw')"><div class="cl-box"></div><div><div class="cl-text">Create UNSW Apply Online account</div><div class="cl-sub"><a href="https://www.unsw.edu.au/study/how-to-apply/international" target="_blank" style="color:var(--accent2)">unsw.edu.au/study/how-to-apply/international ↗</a></div></div></div>
+        <div class="cl-item" onclick="toggle(this,'unsw')"><div class="cl-box"></div><div><div class="cl-text">Prepare certified Class 10 + Class 12 marksheets (CBSE/ISC)</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'unsw')"><div class="cl-box"></div><div><div class="cl-text">Submit application with ISAT registration number (Aug–Sep 2026)</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'unsw')"><div class="cl-box"></div><div><div class="cl-text">Upload ISAT results once available (~Aug 20)</div><div class="cl-sub">Results must be with UNSW by Nov 30, 2026 hard deadline</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'unsw')"><div class="cl-box"></div><div><div class="cl-text">Prepare for UNSW Medicine interview (if shortlisted)</div><div class="cl-sub">MMI format — ethics, communication, clinical scenarios</div></div></div>
+      </div>
+    </div>
+    <div class="checklist-card">
+      <div class="checklist-title">Monash Application Checklist <span class="checklist-prog" id="monash-prog">0/7 done</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="monash-fill" style="width:0%"></div></div>
+      <div style="margin-top:12px">
+        <div class="cl-item" onclick="toggle(this,'monash')"><div class="cl-box"></div><div><div class="cl-text">Nominate Monash University when registering for ISAT (required)</div></div><div class="cl-badge"><span class="badge b-red">Must Do</span></div></div>
+        <div class="cl-item" onclick="toggle(this,'monash')"><div class="cl-box"></div><div><div class="cl-text">Contact Monash India office for exact overseas applicant deadline</div><div class="cl-sub"><a href="https://www.monash.edu/india" target="_blank" style="color:var(--accent2)">monash.edu/india ↗</a></div></div></div>
+        <div class="cl-item" onclick="toggle(this,'monash')"><div class="cl-box"></div><div><div class="cl-text">Apply via Monash Online Admission portal (not VTAC — that's only for Australian Year 12)</div><div class="cl-sub"><a href="https://www.monash.edu/admissions/apply/international-ug" target="_blank" style="color:var(--accent2)">monash.edu/admissions ↗</a></div></div></div>
+        <div class="cl-item" onclick="toggle(this,'monash')"><div class="cl-box"></div><div><div class="cl-text">Prepare certified CBSE/ISC Class 12 marksheets + Class 10</div><div class="cl-sub">Final results needed — no conditional offers based on predicted results</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'monash')"><div class="cl-box"></div><div><div class="cl-text">Prepare IELTS 7.0+ / TOEFL 94+ / PTE 65+ (Monash medicine has higher English req)</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'monash')"><div class="cl-box"></div><div><div class="cl-text">If shortlisted: prepare for MMI (Multiple Mini Interview)</div><div class="cl-sub">33.3% of selection — ethics, empathy, communication, medical scenarios</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'monash')"><div class="cl-box"></div><div><div class="cl-text">Application fee AUD 125 — pay at time of submission</div></div></div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="checklist-card">
+        <div class="checklist-title">UTAS Application Checklist <span class="checklist-prog" id="utas-prog">0/5 done</span></div>
+        <div class="prog-bar"><div class="prog-fill" id="utas-fill" style="width:0%"></div></div>
+        <div style="margin-top:12px">
+          <div class="cl-item" onclick="toggle(this,'utas')"><div class="cl-box"></div><div><div class="cl-text">Check CBSE/ISC equivalent ATAR on UTAS table — need 90+</div><div class="cl-sub"><a href="https://www.utas.edu.au/__data/assets/pdf_file/0007/1548682/University_of_Tasmania_ATAR_Equivilance-Table_20211001.pdf" target="_blank" style="color:var(--accent2)">ATAR equiv. table ↗</a></div></div></div>
+          <div class="cl-item" onclick="toggle(this,'utas')"><div class="cl-box"></div><div><div class="cl-text">Confirm Chemistry prerequisite met (within last 5 years)</div></div></div>
+          <div class="cl-item" onclick="toggle(this,'utas')"><div class="cl-box"></div><div><div class="cl-text">Apply via UTAS portal — submit Aug/Sep 2026 (STRICT, no late apps)</div><div class="cl-sub"><a href="https://www.utas.edu.au/study/apply" target="_blank" style="color:var(--accent2)">utas.edu.au/study/apply ↗</a></div></div></div>
+          <div class="cl-item" onclick="toggle(this,'utas')"><div class="cl-box"></div><div><div class="cl-text">Provide ISAT results by exact application closing date</div></div></div>
+          <div class="cl-item" onclick="toggle(this,'utas')"><div class="cl-box"></div><div><div class="cl-text">No interview required — ranking = ATAR equiv + ISAT score</div></div></div>
+        </div>
+      </div>
+      <div class="checklist-card">
+        <div class="checklist-title">WSU Application Checklist <span class="checklist-prog" id="wsu-prog">0/4 done</span></div>
+        <div class="prog-bar"><div class="prog-fill" id="wsu-fill" style="width:0%"></div></div>
+        <div style="margin-top:12px">
+          <div class="cl-item" onclick="toggle(this,'wsu')"><div class="cl-box"></div><div><div class="cl-text">Apply via WSU International Application system immediately after ISAT results</div><div class="cl-sub"><a href="https://www.westernsydney.edu.au/future/study/how-to-apply/md-applicants/international-applicants" target="_blank" style="color:var(--accent2)">WSU Int'l Apply ↗</a></div></div></div>
+          <div class="cl-item" onclick="toggle(this,'wsu')"><div class="cl-box"></div><div><div class="cl-text">Do NOT apply via agent portal — direct application only</div></div><div class="cl-badge"><span class="badge b-amber">Note</span></div></div>
+          <div class="cl-item" onclick="toggle(this,'wsu')"><div class="cl-box"></div><div><div class="cl-text">Prepare for interview (rolling rounds — shortlist after docs verified)</div></div></div>
+          <div class="cl-item" onclick="toggle(this,'wsu')"><div class="cl-box"></div><div><div class="cl-text">Note: international graduates may not auto-qualify for Australian internship/registration</div><div class="cl-sub">Verify with Medical Board of Australia before committing</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="aus-docs" class="inner-section">
+    <div class="checklist-card">
+      <div class="checklist-title">India-Specific Documents Checklist <span class="checklist-prog" id="aus-docs-prog">0/8 done</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="aus-docs-fill" style="width:0%"></div></div>
+      <div style="margin-top:12px">
+        <div class="cl-item" onclick="toggle(this,'aus-docs')"><div class="cl-box"></div><div><div class="cl-text">Class 10 marksheet — certified copy (CBSE/ICSE)</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'aus-docs')"><div class="cl-box"></div><div><div class="cl-text">Class 12 marksheet — certified copy (CBSE/ISC) — FINAL results only, no predicted</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'aus-docs')"><div class="cl-box"></div><div><div class="cl-text">ISAT registration number + results printout</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'aus-docs')"><div class="cl-box"></div><div><div class="cl-text">English proficiency: IELTS 6.5+ overall (7.0 for Monash medicine) / TOEFL 79+ / PTE 58+</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'aus-docs')"><div class="cl-box"></div><div><div class="cl-text">Valid passport (use exact passport name when registering for ISAT)</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'aus-docs')"><div class="cl-box"></div><div><div class="cl-text">Statement of Purpose / Why Medicine essay (Monash, UNSW may ask)</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'aus-docs')"><div class="cl-box"></div><div><div class="cl-text">Proof of funds for tuition + living (for visa — AUD 21,041/yr living, plus ~AUD 60–80k tuition)</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'aus-docs')"><div class="cl-box"></div><div><div class="cl-text">After acceptance: apply for Australian Student Visa (subclass 500) via ImmiAccount</div><div class="cl-sub"><a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500" target="_blank" style="color:var(--accent2)">Student visa 500 ↗</a></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ UK ═══════════════ -->
+<div id="uk" class="section">
+  <div class="info-box ib-info"><div class="icon">ℹ</div><div><strong>UCAT UK (not ANZ):</strong> You will sit the UCAT UK consortium test in the 3rd week of August 2026 at a Pearson VUE test centre or remotely. This is separate from UCAT ANZ. UCAT UK: ucat.ac.uk · 5 subtests · ~2 hours · £75 fee. UCAS hard deadline for medicine: 15 October 2026 at 18:00 UK time.</div></div>
+
+  <div class="inner-tabs">
+    <div class="inner-tab active" onclick="showInner('uk', 'uk-ucat', this)">UCAT UK</div>
+    <div class="inner-tab" onclick="showInner('uk', 'uk-unis', this)">Universities</div>
+    <div class="inner-tab" onclick="showInner('uk', 'uk-ucas', this)">UCAS Process</div>
+    <div class="inner-tab" onclick="showInner('uk', 'uk-checklist', this)">Checklists</div>
+  </div>
+
+  <div id="uk-ucat" class="inner-section active">
+    <div class="sec-title" style="margin-top:0">UCAT UK 2026 Key Dates</div>
+    <div class="checklist-card">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div>
+          <div class="uni-row"><div class="uni-key">Registration opens</div><div class="uni-val" style="color:var(--blue)">12 May 2026</div></div>
+          <div class="uni-row"><div class="uni-key">Booking opens</div><div class="uni-val" style="color:var(--blue)">23 Jun 2026</div></div>
+          <div class="uni-row"><div class="uni-key">Testing window</div><div class="uni-val">13 Jul – 24 Sep 2026</div></div>
+          <div class="uni-row"><div class="uni-key">Your target date</div><div class="uni-val" style="color:var(--amber)">3rd Week August 2026</div></div>
+          <div class="uni-row"><div class="uni-key">Fee</div><div class="uni-val">£75 (bursaries available)</div></div>
+          <div class="uni-row"><div class="uni-key">Venue</div><div class="uni-val">Pearson VUE centre or remote</div></div>
+          <div class="uni-row"><div class="uni-key">Official site</div><div class="uni-val"><a class="uni-link" href="https://www.ucat.ac.uk" target="_blank">ucat.ac.uk ↗</a></div></div>
+        </div>
+        <div>
+          <div class="uni-row"><div class="uni-key">Verbal Reasoning</div><div class="uni-val">21 min · 44 Qs</div></div>
+          <div class="uni-row"><div class="uni-key">Decision Making</div><div class="uni-val">31 min · 29 Qs</div></div>
+          <div class="uni-row"><div class="uni-key">Quantitative Reasoning</div><div class="uni-val">25 min · 36 Qs</div></div>
+          <div class="uni-row"><div class="uni-key">Abstract Reasoning</div><div class="uni-val">12 min · 50 Qs</div></div>
+          <div class="uni-row"><div class="uni-key">Situational Judgement</div><div class="uni-val">26 min · 69 Qs</div></div>
+          <div class="uni-row"><div class="uni-key">Total score range</div><div class="uni-val">1200 – 3600 (first 4 sections)</div></div>
+          <div class="uni-row"><div class="uni-key">Target score</div><div class="uni-val" style="color:var(--amber)">2700+ (competitive)</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="info-box ib-warn"><div class="icon">⚡</div><div><strong>Booking tip:</strong> UCAT slots fill within hours on Jun 23. Set an alarm. Pearson VUE test centres in India include Delhi, Mumbai, Bangalore, Chennai, Hyderabad, Pune — check availability early.</div></div>
+    <div class="checklist-card">
+      <div class="checklist-title">UCAT UK Prep Checklist <span class="checklist-prog" id="ucat-prep-prog">0/7 done</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="ucat-prep-fill" style="width:0%"></div></div>
+      <div style="margin-top:12px">
+        <div class="cl-item" onclick="toggle(this,'ucat-prep')"><div class="cl-box"></div><div><div class="cl-text">Register at ucat.ac.uk on May 12 (opens at 09:00 BST)</div></div><div class="cl-badge"><a href="https://www.ucat.ac.uk" target="_blank" class="badge b-blue" style="text-decoration:none">Register ↗</a></div></div>
+        <div class="cl-item" onclick="toggle(this,'ucat-prep')"><div class="cl-box"></div><div><div class="cl-text">Book test slot on Jun 23 (booking opens) — target 3rd week August</div></div><div class="cl-badge"><span class="badge b-red">Book Early!</span></div></div>
+        <div class="cl-item" onclick="toggle(this,'ucat-prep')"><div class="cl-box"></div><div><div class="cl-text">Complete official UCAT practice tests (free on ucat.ac.uk)</div><div class="cl-sub">2 full practice tests available free</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'ucat-prep')"><div class="cl-box"></div><div><div class="cl-text">Verbal Reasoning: speed-reading under time pressure (21 min, 44 Qs)</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'ucat-prep')"><div class="cl-box"></div><div><div class="cl-text">Decision Making + QR: logic, graphs, syllogisms (overlap with ISAT QR prep)</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'ucat-prep')"><div class="cl-box"></div><div><div class="cl-text">Abstract Reasoning: daily 15-min pattern practice from May onwards</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'ucat-prep')"><div class="cl-box"></div><div><div class="cl-text">2 full mock exams under timed conditions in Jul/early Aug before sitting</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="uk-unis" class="inner-section">
+    <div class="info-box ib-warn"><div class="icon">⚠</div><div>UCAS medicine allows max 4 medical school choices. You cannot change choices after submission. Research each school's UCAT cut-off score and interview style carefully.</div></div>
+    <table class="dl-table" style="background:var(--bg2);border-radius:12px;overflow:hidden;border:1px solid var(--border)">
+      <tr><th>University</th><th>Course</th><th>Duration</th><th>UCAT Required</th><th>Interview</th><th>Links</th></tr>
+      <tr><td><strong>Imperial College London</strong></td><td>MBBS (A100)</td><td>6 yr</td><td>Yes</td><td>MMI</td><td><a href="https://www.ucas.com/explore/search/results?query=medicine%20imperial" target="_blank">UCAS ↗</a> · <a href="https://www.imperial.ac.uk/study/courses/undergraduate/medicine-mbbs/" target="_blank">Course ↗</a></td></tr>
+      <tr><td><strong>University of Edinburgh</strong></td><td>MBChB (A100)</td><td>6 yr</td><td>Yes</td><td>MMI</td><td><a href="https://www.ucas.com/explore/search/results?query=medicine%20edinburgh" target="_blank">UCAS ↗</a> · <a href="https://www.ed.ac.uk/medicine-vet-medicine/undergraduate/medicine" target="_blank">Course ↗</a></td></tr>
+      <tr><td><strong>University of Manchester</strong></td><td>MBChB (A106)</td><td>5 yr</td><td>Yes</td><td>MMI</td><td><a href="https://www.ucas.com/explore/search/results?query=medicine%20manchester" target="_blank">UCAS ↗</a> · <a href="https://www.manchester.ac.uk/study/undergraduate/courses/2026/00560/mbchb-medicine/" target="_blank">Course ↗</a></td></tr>
+      <tr><td><strong>King's College London</strong></td><td>MBBS (A100)</td><td>5 yr</td><td>Yes</td><td>MMI</td><td><a href="https://www.ucas.com/explore/search/results?query=medicine%20kings" target="_blank">UCAS ↗</a> · <a href="https://www.kcl.ac.uk/study/undergraduate/courses/medicine-mbbs" target="_blank">Course ↗</a></td></tr>
+      <tr><td><strong>University of Sheffield</strong></td><td>MBChB (A100)</td><td>5 yr</td><td>Yes</td><td>MMI</td><td><a href="https://www.ucas.com/explore/search/results?query=medicine%20sheffield" target="_blank">UCAS ↗</a> · <a href="https://www.sheffield.ac.uk/medicine/study/undergraduate/mbchb" target="_blank">Course ↗</a></td></tr>
+      <tr><td><strong>University of Nottingham</strong></td><td>BMBS (A100)</td><td>5 yr</td><td>Yes</td><td>MMI</td><td><a href="https://www.ucas.com/explore/search/results?query=medicine%20nottingham" target="_blank">UCAS ↗</a> · <a href="https://www.nottingham.ac.uk/ugstudy/courses/medicine/bmbs-medicine-a100.aspx" target="_blank">Course ↗</a></td></tr>
+    </table>
+    <div class="info-box ib-info" style="margin-top:14px"><div class="icon">ℹ</div><div>All 6 schools accept international students. Imperial & Edinburgh are hardest to get into (UCAT 2800+ competitive). Manchester, Sheffield, Nottingham are more accessible internationally. As an Indian student, check each school's international student fee page and whether they offer any waivers.</div></div>
+  </div>
+
+  <div id="uk-ucas" class="inner-section">
+    <div class="sec-title" style="margin-top:0">UCAS Process for Medicine</div>
+    <div class="tl-wrap">
+      <div class="tl-item"><div class="tl-dot" style="background:var(--blue)"></div><div class="tl-card"><div class="tl-date">12 MAY 2026</div><div class="tl-content"><div class="tl-title">UCAS Hub opens — create account and start application</div><div class="tl-note">ucas.com · Fill in personal details, qualifications, education history</div></div></div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--blue)"></div><div class="tl-card"><div class="tl-date">JUN 2026</div><div class="tl-content"><div class="tl-title">Start Personal Statement (3 sections, 4000 characters total)</div><div class="tl-note">Section 1: Why medicine + understanding of the profession. Section 2: Work experience + what you learned. Section 3: Extracurricular, skills, leadership.</div></div></div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--amber)"></div><div class="tl-card"><div class="tl-date">AUG 2026</div><div class="tl-content"><div class="tl-title">Finalise Personal Statement, UCAT scores received, choose 4 medical schools</div><div class="tl-note">Share draft PS with teacher/mentor for feedback before final submission</div></div></div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--amber)"></div><div class="tl-card"><div class="tl-date">MID SEP 2026</div><div class="tl-content"><div class="tl-title">Submit application to school for teacher reference — give at least 3–4 weeks</div><div class="tl-note">Teachers need time to write your academic reference — do not leave until October!</div></div></div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--blue)"></div><div class="tl-card"><div class="tl-date">1 SEP 2026</div><div class="tl-content"><div class="tl-title">UCAS applications can be submitted — aim to submit by end of September</div><div class="tl-note">UCAS fee: £28.95 for 2027 entry</div></div></div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--red)"></div><div class="tl-card"><div class="tl-date">15 OCT 2026 — 18:00 UK</div><div class="tl-content"><div class="tl-title">🔴 HARD DEADLINE — UCAS Medicine closes. No exceptions ever.</div><div class="tl-note">After this date, any application is automatically rejected. Submit at least 2 weeks early.</div></div></div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--teal)"></div><div class="tl-card"><div class="tl-date">OCT '26 – MAR '27</div><div class="tl-content"><div class="tl-title">Interview invitations (MMI or panel) — prepare intensively</div><div class="tl-note">MMI stations: ethics, communication, empathy, medical knowledge. Book mock MMIs.</div></div></div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--green)"></div><div class="tl-card"><div class="tl-date">MAY 2027</div><div class="tl-content"><div class="tl-title">Offers received, accept via UCAS Track (Firm + Insurance choices)</div></div></div></div>
+    </div>
+  </div>
+
+  <div id="uk-checklist" class="inner-section">
+    <div class="checklist-card">
+      <div class="checklist-title">UK MBBS Master Checklist <span class="checklist-prog" id="uk-prog">0/12 done</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="uk-fill" style="width:0%"></div></div>
+      <div style="margin-top:12px">
+        <div class="cl-item" onclick="toggle(this,'uk')"><div class="cl-box"></div><div><div class="cl-text">Register on ucat.ac.uk on 12 May 2026</div></div><div class="cl-badge"><a href="https://www.ucat.ac.uk" target="_blank" class="badge b-blue" style="text-decoration:none">ucat.ac.uk ↗</a></div></div>
+        <div class="cl-item" onclick="toggle(this,'uk')"><div class="cl-box"></div><div><div class="cl-text">Book UCAT test slot on 23 Jun — target 3rd week August</div><div class="cl-sub">Find nearest Pearson VUE centre in India (Delhi, Mumbai, Bangalore, etc.)</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'uk')"><div class="cl-box"></div><div><div class="cl-text">Create UCAS Hub account on 12 May 2026</div></div><div class="cl-badge"><a href="https://www.ucas.com" target="_blank" class="badge b-blue" style="text-decoration:none">ucas.com ↗</a></div></div>
+        <div class="cl-item" onclick="toggle(this,'uk')"><div class="cl-box"></div><div><div class="cl-text">Research and shortlist exactly 4 medical schools (consider UCAT cut-offs, MMI/panel, location, fees)</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'uk')"><div class="cl-box"></div><div><div class="cl-text">Sit UCAT UK — 3rd week August 2026</div></div><div class="cl-badge"><span class="badge b-red">Aug 2026</span></div></div>
+        <div class="cl-item" onclick="toggle(this,'uk')"><div class="cl-box"></div><div><div class="cl-text">Draft UCAS Personal Statement — Section 1 (why medicine) by Jun</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'uk')"><div class="cl-box"></div><div><div class="cl-text">Draft Section 2 (work experience: shadowing, ICMR, research) by Jul</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'uk')"><div class="cl-box"></div><div><div class="cl-text">Draft Section 3 (extracurricular: iGEM, Mission Brain, hackathons) by Aug</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'uk')"><div class="cl-box"></div><div><div class="cl-text">Get PS reviewed by teacher/mentor — 2+ rounds of feedback</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'uk')"><div class="cl-box"></div><div><div class="cl-text">Submit to school for teacher reference by mid-September</div><div class="cl-sub">Give teacher at least 3–4 weeks. Brief them on your key achievements.</div></div></div>
+        <div class="cl-item" onclick="toggle(this,'uk')"><div class="cl-box"></div><div><div class="cl-text">Submit UCAS application — target by end of September (before Oct 15 hard deadline)</div></div><div class="cl-badge"><span class="badge b-red">Sep 2026</span></div></div>
+        <div class="cl-item" onclick="toggle(this,'uk')"><div class="cl-box"></div><div><div class="cl-text">Prepare for MMI interviews (Oct '26 – Mar '27 if shortlisted)</div><div class="cl-sub">Practice ethical scenarios, station-based questions, empathy exercises</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ USA ═══════════════ -->
+<div id="usa" class="section">
+  <div class="info-box ib-info"><div class="icon">ℹ</div><div>USA Fall 2027 entry. Common App opens Aug 1, 2026. UC Application separate. Texas schools via ApplyTexas. UMKC has its own portal. BS/MD programs have early deadlines (Oct–Nov 2026) — these are priority.</div></div>
+
+  <div class="inner-tabs">
+    <div class="inner-tab active" onclick="showInner('usa', 'usa-unis', this)">All Programs</div>
+    <div class="inner-tab" onclick="showInner('usa', 'usa-essays', this)">Essays & PS</div>
+    <div class="inner-tab" onclick="showInner('usa', 'usa-checklist', this)">Checklist</div>
+  </div>
+
+  <div id="usa-unis" class="inner-section active">
+    <div id="usa-accordions"></div>
+  </div>
+
+  <div id="usa-essays" class="inner-section">
+    <div class="sec-title" style="margin-top:0">Essays & Personal Statement Plan</div>
+    <div class="checklist-card">
+      <div class="checklist-title">Common App Essay (650 words) <span class="checklist-prog" id="ca-essay-prog">0/5 done</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="ca-essay-fill" style="width:0%"></div></div>
+      <div style="margin-top:12px">
+        <div class="cl-item" onclick="toggle(this,'ca-essay')"><div class="cl-box"></div><div><div class="cl-text">Read all 7 Common App essay prompts and pick the strongest fit</div><div class="cl-sub"><a href="https://www.commonapp.org/apply/essay-prompts" target="_blank" style="color:var(--accent2)">commonapp.org/apply/essay-prompts ↗</a></div></div><div class="cl-badge"><span class="badge b-amber">Jun</span></div></div>
+        <div class="cl-item" onclick="toggle(this,'ca-essay')"><div class="cl-box"></div><div><div class="cl-text">Brainstorm 5 possible essay topics — choose one that reveals character (not just achievements)</div></div><div class="cl-badge"><span class="badge b-amber">Jun</span></div></div>
+        <div class="cl-item" onclick="toggle(this,'ca-essay')"><div class="cl-box"></div><div><div class="cl-text">First full draft — focus on story and voice, not perfection</div></div><div class="cl-badge"><span class="badge b-amber">Jul</span></div></div>
+        <div class="cl-item" onclick="toggle(this,'ca-essay')"><div class="cl-box"></div><div><div class="cl-text">Revisions (2+ rounds) — get feedback from teacher, mentor, or peer</div></div><div class="cl-badge"><span class="badge b-amber">Aug</span></div></div>
+        <div class="cl-item" onclick="toggle(this,'ca-essay')"><div class="cl-box"></div><div><div class="cl-text">Finalize and upload to Common App by Sep 1</div></div><div class="cl-badge"><span class="badge b-red">Sep</span></div></div>
+      </div>
+    </div>
+    <div class="checklist-card">
+      <div class="checklist-title">School-Specific Supplements <span class="checklist-prog" id="supp-prog">0/6 done</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="supp-fill" style="width:0%"></div></div>
+      <div style="margin-top:12px">
+        <div class="cl-item" onclick="toggle(this,'supp')"><div class="cl-box"></div><div><div class="cl-text">UMKC: 500-word supplemental essay on why medicine + activities list (up to 10 health, 10 other)</div></div><div class="cl-badge"><span class="badge b-red">By Nov 1</span></div></div>
+        <div class="cl-item" onclick="toggle(this,'supp')"><div class="cl-box"></div><div><div class="cl-text">ATSU: Why DO/osteopathic medicine essay</div></div><div class="cl-badge"><span class="badge b-red">By Nov 1</span></div></div>
+        <div class="cl-item" onclick="toggle(this,'supp')"><div class="cl-box"></div><div><div class="cl-text">Rowan: Why Rowan BS/MD + why medicine essays</div></div><div class="cl-badge"><span class="badge b-amber">By Dec 1</span></div></div>
+        <div class="cl-item" onclick="toggle(this,'supp')"><div class="cl-box"></div><div><div class="cl-text">Baylor: Why Baylor supplement (if applying Early Action)</div></div><div class="cl-badge"><span class="badge b-red">By Nov 1</span></div></div>
+        <div class="cl-item" onclick="toggle(this,'supp')"><div class="cl-box"></div><div><div class="cl-text">UC Personal Insight Questions (8 prompts, choose 4, 350 words each) — for UC Davis</div><div class="cl-sub"><a href="https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-freshman/personal-insight-questions.html" target="_blank" style="color:var(--accent2)">UC PIQ guide ↗</a></div></div><div class="cl-badge"><span class="badge b-amber">By Nov 30</span></div></div>
+        <div class="cl-item" onclick="toggle(this,'supp')"><div class="cl-box"></div><div><div class="cl-text">Request 2 teacher recommendations + counselor rec by September</div><div class="cl-sub">Brief them on neuroscience research, iGEM, shadowing — provide activity brag sheet</div></div><div class="cl-badge"><span class="badge b-amber">Sep</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="usa-checklist" class="inner-section">
+    <div class="checklist-card">
+      <div class="checklist-title">USA Master Application Checklist <span class="checklist-prog" id="usa-master-prog">0/10 done</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="usa-master-fill" style="width:0%"></div></div>
+      <div style="margin-top:12px">
+        <div class="cl-item" onclick="toggle(this,'usa-master')"><div class="cl-box"></div><div><div class="cl-text">Create Common App account (opens Aug 1 2026)</div><div class="cl-sub"><a href="https://www.commonapp.org" target="_blank" style="color:var(--accent2)">commonapp.org ↗</a></div></div></div>
+        <div class="cl-item" onclick="toggle(this,'usa-master')"><div class="cl-box"></div><div><div class="cl-text">Create UC Application account (for UC Davis — separate from Common App)</div><div class="cl-sub"><a href="https://apply.universityofcalifornia.edu" target="_blank" style="color:var(--accent2)">apply.universityofcalifornia.edu ↗</a></div></div></div>
+        <div class="cl-item" onclick="toggle(this,'usa-master')"><div class="cl-box"></div><div><div class="cl-text">Create ApplyTexas account (for UT Austin, Texas A&M)</div><div class="cl-sub"><a href="https://www.applytexas.org" target="_blank" style="color:var(--accent2)">applytexas.org ↗</a></div></div></div>
+        <div class="cl-item" onclick="toggle(this,'usa-master')"><div class="cl-box"></div><div><div class="cl-text">Submit UMKC application + supplemental — both due Nov 1</div><div class="cl-sub"><a href="https://med.umkc.edu/academics/degree-and-certificate-programs/ba-md/apply.html" target="_blank" style="color:var(--accent2)">UMKC BA/MD ↗</a></div></div><div class="cl-badge"><span class="badge b-red">Nov 1</span></div></div>
+        <div class="cl-item" onclick="toggle(this,'usa-master')"><div class="cl-box"></div><div><div class="cl-text">Submit ATSU BS/DO Pathway application</div><div class="cl-sub"><a href="https://www.atsu.edu/school-of-osteopathic-medicine-in-arizona/admissions" target="_blank" style="color:var(--accent2)">ATSU admissions ↗</a></div></div><div class="cl-badge"><span class="badge b-red">Nov 1</span></div></div>
+        <div class="cl-item" onclick="toggle(this,'usa-master')"><div class="cl-box"></div><div><div class="cl-text">Submit Baylor Early Action</div><div class="cl-sub"><a href="https://admissions.web.baylor.edu" target="_blank" style="color:var(--accent2)">Baylor admissions ↗</a></div></div><div class="cl-badge"><span class="badge b-red">Nov 1</span></div></div>
+        <div class="cl-item" onclick="toggle(this,'usa-master')"><div class="cl-box"></div><div><div class="cl-text">Submit UC Application (UC Davis)</div><div class="cl-sub">Biological Sciences major — apply as freshman international</div></div><div class="cl-badge"><span class="badge b-amber">Nov 30</span></div></div>
+        <div class="cl-item" onclick="toggle(this,'usa-master')"><div class="cl-box"></div><div><div class="cl-text">Submit Texas A&M + UT Austin (via respective portals)</div><div class="cl-sub">UT Austin via ApplyTexas · Texas A&M via Liaison portal</div></div><div class="cl-badge"><span class="badge b-amber">Dec 1</span></div></div>
+        <div class="cl-item" onclick="toggle(this,'usa-master')"><div class="cl-box"></div><div><div class="cl-text">Submit Rowan, UC Cincinnati, MCPHS, LECOM applications</div></div><div class="cl-badge"><span class="badge b-amber">Dec – Feb</span></div></div>
+        <div class="cl-item" onclick="toggle(this,'usa-master')"><div class="cl-box"></div><div><div class="cl-text">SAT score (if required) — aim 1400+ for competitive schools</div><div class="cl-sub">Sit by Oct 2026 for Nov 1 deadlines</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PROFILE ═══════════════ -->
+<div id="profile" class="section">
+  <div class="sec-title" style="margin-top:0">Profile Building Roadmap 2026</div>
+
+  <div class="road-item">
+    <div class="road-left"><div class="road-circle" style="background:var(--green-bg);color:var(--green)">✓</div><div class="road-line"></div></div>
+    <div class="road-right">
+      <div class="road-title">Mission Brain Hackathon</div>
+      <div class="road-date">Completed — Registration Feb 28, Event Apr 10–11, 2026</div>
+      <div class="road-desc">Category: Hackathon. Use this in UCAS Section 3, USA activities list, and Monash interview. Highlight interdisciplinary work and neuroscience interest.</div>
+      <div style="margin-top:6px"><span class="badge b-green">Completed</span><span class="badge b-purple" style="margin-left:4px">Neuroscience</span></div>
+    </div>
+  </div>
+  <div class="road-item">
+    <div class="road-left"><div class="road-circle" style="background:var(--blue-bg);color:var(--blue)">1</div><div class="road-line"></div></div>
+    <div class="road-right">
+      <div class="road-title">DOCTORS Outreach — Clinical Shadowing (Gurgaon)</div>
+      <div class="road-date">Apr – May 2026 · Clinical Exposure</div>
+      <div class="road-desc">Hands-on shadowing experience. Document every session: patient interactions, procedures observed, reflections. This is the backbone of your UCAS PS Section 2 and "Why Medicine" essay for USA.</div>
+      <div style="margin-top:6px"><span class="badge b-teal">Clinical</span><span class="badge b-blue">Active</span></div>
+    </div>
+  </div>
+  <div class="road-item">
+    <div class="road-left"><div class="road-circle" style="background:var(--blue-bg);color:var(--blue)">2</div><div class="road-line"></div></div>
+    <div class="road-right">
+      <div class="road-title">Neuroscience Research (Ongoing)</div>
+      <div class="road-date">Apr – Jul 2026 · Research</div>
+      <div class="road-desc">Keep a weekly research log. Aim for a concrete output: poster, preprint, or journal submission. Strong differentiator for BS/MD programs and UK schools. Note your specific contributions and methodology.</div>
+      <div style="margin-top:6px"><span class="badge b-purple">Research</span><span class="badge b-blue">Active</span></div>
+    </div>
+  </div>
+  <div class="road-item">
+    <div class="road-left"><div class="road-circle" style="background:var(--amber-bg);color:var(--amber)">3</div><div class="road-line"></div></div>
+    <div class="road-right">
+      <div class="road-title">iGEM 2026 — International Genetically Engineered Machine</div>
+      <div class="road-date">Apr – Jun 2026 · Competition · Deadline: 4 Jun 2026</div>
+      <div class="road-desc">Team-based synthetic biology competition. Demonstrates scientific initiative, collaboration, and innovation. Excellent for both UK PS and USA supplement essays.</div>
+      <div style="margin-top:6px"><span class="badge b-amber">Competition</span><a href="https://igem.org" target="_blank" class="badge b-blue" style="text-decoration:none;margin-left:4px">igem.org ↗</a></div>
+    </div>
+  </div>
+  <div class="road-item">
+    <div class="road-left"><div class="road-circle" style="background:var(--amber-bg);color:var(--amber)">4</div><div class="road-line"></div></div>
+    <div class="road-right">
+      <div class="road-title">ICMR Residential Workshop</div>
+      <div class="road-date">May 2026 · Workshop</div>
+      <div class="road-desc">Indian Council of Medical Research workshop. Residential program — strong for demonstrating commitment to medical research in India. Use in UCAS PS and UNSW/Monash application narrative.</div>
+      <div style="margin-top:6px"><span class="badge b-teal">Workshop</span></div>
+    </div>
+  </div>
+  <div class="road-item">
+    <div class="road-left"><div class="road-circle" style="background:var(--purple)??;color:#fff;background:rgba(108,99,255,0.2)">5</div><div class="road-line"></div></div>
+    <div class="road-right">
+      <div class="road-title">Complete Research Paper</div>
+      <div class="road-date">July 2026 · Research Output</div>
+      <div class="road-desc">Based on neuroscience research. Submit to bioRxiv preprint or target a peer-reviewed journal. Even a submitted (not published) paper strengthens your application significantly. Mention DOI or submission status.</div>
+      <div style="margin-top:6px"><span class="badge b-purple">High Impact</span><a href="https://www.biorxiv.org" target="_blank" class="badge b-blue" style="text-decoration:none;margin-left:4px">bioRxiv ↗</a></div>
+    </div>
+  </div>
+  <div class="road-item">
+    <div class="road-left"><div class="road-circle" style="background:rgba(236,72,153,0.15);color:var(--pink)">6*</div><div class="road-line"></div></div>
+    <div class="road-right">
+      <div class="road-title">BioHackathon Europe — ELIXIR (Optional)</div>
+      <div class="road-date">9–13 Nov 2026 · Hackathon · Optional</div>
+      <div class="road-desc">If attending — international exposure in bioinformatics/life sciences. Excellent differentiator. Check eligibility and registration timeline.</div>
+      <div style="margin-top:6px"><span class="badge b-gray">Optional</span><a href="https://biohackathon-europe.org" target="_blank" class="badge b-blue" style="text-decoration:none;margin-left:4px">biohackathon-europe.org ↗</a></div>
+    </div>
+  </div>
+
+  <div class="sec-title">Recommended Additions</div>
+  <div class="checklist-card">
+    <div class="checklist-title">Strengthen Your Profile Further <span class="checklist-prog" id="profile-add-prog">0/5 done</span></div>
+    <div class="prog-bar"><div class="prog-fill" id="profile-add-fill" style="width:0%"></div></div>
+    <div style="margin-top:12px">
+      <div class="cl-item" onclick="toggle(this,'profile-add')"><div class="cl-box"></div><div><div class="cl-text">Submit neuroscience paper to bioRxiv or a journal — even "submitted" counts</div><div class="cl-sub">Strong differentiator for BS/MD programs in USA and UK schools</div></div><div class="cl-badge"><span class="badge b-purple">High Impact</span></div></div>
+      <div class="cl-item" onclick="toggle(this,'profile-add')"><div class="cl-box"></div><div><div class="cl-text">Online volunteering / community health work (Red Cross, Doctors Without Borders volunteering programs)</div><div class="cl-sub">Document hours carefully for Common App activities section</div></div></div>
+      <div class="cl-item" onclick="toggle(this,'profile-add')"><div class="cl-box"></div><div><div class="cl-text">Secure 3 strong recommendation letters: neuroscience supervisor + shadowing mentor + school teacher</div><div class="cl-sub">Brief each recommender with a "brag sheet" of your key achievements</div></div></div>
+      <div class="cl-item" onclick="toggle(this,'profile-add')"><div class="cl-box"></div><div><div class="cl-text">Finalize Common App activities list (10 slots) — rank by significance, not chronology</div><div class="cl-sub">Include: shadowing, research, iGEM, ICMR, Mission Brain, hackathons</div></div></div>
+      <div class="cl-item" onclick="toggle(this,'profile-add')"><div class="cl-box"></div><div><div class="cl-text">Sit IELTS/TOEFL by October 2026 — required for all Australian university applications</div><div class="cl-sub">Monash medicine: IELTS 7.0+ (higher than standard). Book early.</div></div></div>
+    </div>
+  </div>
+
+  <div class="sec-title">Test Prep Timeline (Combined)</div>
+  <div class="checklist-card">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--amber);margin-bottom:8px">ISAT (Australia)</div>
+        <div class="uni-row"><div class="uni-key">Register by</div><div class="uni-val">April 2026</div></div>
+        <div class="uni-row"><div class="uni-key">Prep period</div><div class="uni-val">May – Jul 2026</div></div>
+        <div class="uni-row"><div class="uni-key">Sit</div><div class="uni-val">Jul 27 – Aug 7</div></div>
+        <div class="uni-row"><div class="uni-key">Results</div><div class="uni-val">~Aug 20</div></div>
+        <div class="uni-row"><div class="uni-key">Target</div><div class="uni-val" style="color:var(--green)">170+ overall</div></div>
+        <div class="uni-row"><div class="uni-key">Fee</div><div class="uni-val">AUD 435</div></div>
+        <div class="uni-row"><div class="uni-key">Link</div><div class="uni-val"><a class="uni-link" href="https://isat.acer.org" target="_blank">isat.acer.org ↗</a></div></div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--blue);margin-bottom:8px">UCAT UK (for UK MBBS)</div>
+        <div class="uni-row"><div class="uni-key">Register</div><div class="uni-val">12 May 2026</div></div>
+        <div class="uni-row"><div class="uni-key">Book slot</div><div class="uni-val">23 Jun 2026 (early!)</div></div>
+        <div class="uni-row"><div class="uni-key">Prep period</div><div class="uni-val">May – Aug 2026</div></div>
+        <div class="uni-row"><div class="uni-key">Sit</div><div class="uni-val">3rd Week Aug 2026</div></div>
+        <div class="uni-row"><div class="uni-key">Target</div><div class="uni-val" style="color:var(--green)">2700+ (competitive)</div></div>
+        <div class="uni-row"><div class="uni-key">Fee</div><div class="uni-val">£75</div></div>
+        <div class="uni-row"><div class="uni-key">Link</div><div class="uni-val"><a class="uni-link" href="https://www.ucat.ac.uk" target="_blank">ucat.ac.uk ↗</a></div></div>
+      </div>
+    </div>
+    <div class="info-box ib-ok" style="margin-top:14px"><div class="icon">💡</div><div><strong>Efficiency tip:</strong> ISAT Critical Reasoning and UCAT Verbal Reasoning / Decision Making overlap significantly. Prep both together May–July. This is your biggest study leverage point.</div></div>
+  </div>
+</div>
+
+</main>
+
+<script>
+const today = new Date();
+
+function showTab(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+
+function showInner(prefix, id, el) {
+  const allSec = document.querySelectorAll(`[id^="${prefix}-"]`);
+  allSec.forEach(s => s.classList.remove('active'));
+  const allTabs = el.closest('.inner-tabs').querySelectorAll('.inner-tab');
+  allTabs.forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+
+// toggle checklist item
+function toggle(el, groupId) {
+  el.classList.toggle('done');
+  updateProg(groupId);
+  updateGlobalProg();
+}
+
+function updateProg(groupId) {
+  const items = document.querySelectorAll(`.cl-item[onclick*="'${groupId}'"]`);
+  const done = document.querySelectorAll(`.cl-item[onclick*="'${groupId}'"]:is(.done)`);
+  const total = items.length;
+  const doneCount = done.length;
+  const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+  const prog = document.getElementById(groupId + '-prog');
+  const fill = document.getElementById(groupId + '-fill');
+  if (prog) prog.textContent = `${doneCount}/${total} done`;
+  if (fill) fill.style.width = pct + '%';
+}
+
+function updateGlobalProg() {
+  const all = document.querySelectorAll('.cl-item');
+  const done = document.querySelectorAll('.cl-item.done');
+  const pct = all.length > 0 ? Math.round((done.length / all.length) * 100) : 0;
+  document.getElementById('prog-pct').textContent = pct + '%';
+}
+
+// Countdown
+const deadlines = [
+  { label: 'UCAS Medicine Deadline', date: '2026-10-15', color: 'var(--uk)' },
+  { label: 'ISAT Test Window 3 Opens', date: '2026-07-27', color: 'var(--aus)' },
+  { label: 'UCAT UK (Target)', date: '2026-08-17', color: 'var(--blue)' },
+  { label: 'UMKC BA/MD Deadline', date: '2026-11-01', color: 'var(--usa)' },
+  { label: 'UNSW Hard Deadline', date: '2026-11-30', color: 'var(--aus)' },
+  { label: 'USA Dec 1 Deadlines', date: '2026-12-01', color: 'var(--usa)' },
+];
+
+const cdGrid = document.getElementById('countdowns');
+deadlines.slice(0,6).forEach(d => {
+  const dt = new Date(d.date);
+  const diff = Math.ceil((dt - today) / (1000 * 60 * 60 * 24));
+  const div = document.createElement('div');
+  div.className = 'cd-card';
+  div.innerHTML = `<div class="cd-days" style="color:${d.color}">${diff > 0 ? diff : 'PAST'}</div><div class="cd-label">days away</div><div class="cd-event">${d.label}</div>`;
+  cdGrid.appendChild(div);
+});
+
+// USA Accordions
+const usaData = [
+  { n:1, name:'Texas A&M University', prog:'Pre-Med BS (TMDSAS pathway to MD)', deadline:'Dec 1, 2026', portal:'Liaison / ApplyTexas', type:'Pre-Med', link:'https://admissions.tamu.edu', apply:'https://texasam2026.cas.myliaison.com', note:'No direct BS/MD — apply to Biology/Biochemistry. Pursue MD via TMDSAS after undergrad. Strong research culture.' },
+  { n:2, name:'Baylor University', prog:'Pre-Med (Baylor College of Medicine pathway)', deadline:'Nov 1, 2026 (EA) / Feb 1, 2027 (RD)', portal:'Baylor Application / Common App', type:'Pre-Med', link:'https://admissions.web.baylor.edu', apply:'https://admissions.web.baylor.edu/admissions/incoming-freshman/application-process', note:'Early Action Nov 1 for scholarship consideration. Medical pathway partnership with Baylor College of Medicine.' },
+  { n:3, name:'UC Davis', prog:'BS Biological Sciences — Pre-Med', deadline:'Nov 30, 2026', portal:'UC Application (separate from Common App)', type:'Pre-Med', link:'https://www.ucdavis.edu/admissions', apply:'https://apply.universityofcalifornia.edu', note:'Apply via UC Application portal only. Answer 4 of 8 Personal Insight Questions (350 words each). Strong research university.' },
+  { n:4, name:'University of Cincinnati', prog:'Pre-Med BS — Biological Sciences', deadline:'Dec 1, 2026', portal:'Common App', type:'Pre-Med', link:'https://admissions.uc.edu', apply:'https://www.commonapp.org', note:'Early Action option Nov 1. Co-op program available. Strong health sciences programs.' },
+  { n:5, name:'Rowan University', prog:'BS/MD — 7 year program (Cooper Medical School)', deadline:'Dec 1, 2026', portal:'Common App + Rowan Supplement', type:'BS/MD', link:'https://admissions.rowan.edu', apply:'https://www.commonapp.org', note:'Direct 7-year BS/MD with Cooper Medical School of Rowan University. MCAT waiver if GPA maintained. Highly recommended for BS/MD pathway.' },
+  { n:6, name:'UMKC — University of Missouri Kansas City', prog:'BA/MD — 6 year combined program', deadline:'Nov 1, 2026', portal:'UMKC General Application (NOT Common App)', type:'BS/MD', link:'https://med.umkc.edu/academics/degree-and-certificate-programs/ba-md/', apply:'https://futureroo.umkc.edu/apply/', note:'Select "Medicine MD-Six Year Program". Also complete UMKC Supplemental Application (500-word essay + activities) by Nov 1. Interview required. No MCAT required!' },
+  { n:7, name:'LECOM — Seton Hill / Caldwell / Erie', prog:'BS/DO Articulation Pathway', deadline:'Dec 2026 (rolling)', portal:'LECOM + Partner School Application', type:'BS/DO', link:'https://www.lecom.edu/admissions/', apply:'https://www.lecom.edu/admissions/undergraduate-post-baccalaureate-students/articulation-agreements/', note:'Apply to one partner school (Seton Hill PA, Caldwell NJ, or Gannon Erie PA) for biology/health science + LECOM DO pathway agreement.' },
+  { n:8, name:'University of Texas at Austin', prog:'Pre-Med BS — Biology / Biochemistry', deadline:'Dec 1, 2026', portal:'ApplyTexas (not Common App)', type:'Pre-Med', link:'https://admissions.utexas.edu', apply:'https://www.applytexas.org', note:'Apply via ApplyTexas.org — UT system uses this, not Common App. Highly competitive for international. Strong pre-med resources. TMDSAS for TX med schools.' },
+  { n:9, name:'MCPHS University', prog:'BS Pre-Med Health Sciences — Boston/Worcester', deadline:'Feb 1, 2027 (rolling)', portal:'Common App or Direct', type:'Pre-Med', link:'https://www.mcphs.edu/admissions/undergraduate-admissions', apply:'https://www.commonapp.org', note:'Rolling admissions — apply earlier for better chances. Strong health sciences focus, good for pre-med preparation.' },
+  { n:10, name:'A.T. Still University (ATSU)', prog:'BS in Premedical Health Studies / DO Pathway', deadline:'Nov 1, 2026 (priority)', portal:'ATSU Direct Application', type:'BS/DO', link:'https://www.atsu.edu/school-of-osteopathic-medicine-in-arizona/admissions', apply:'https://www.atsu.edu/school-of-osteopathic-medicine-in-arizona/admissions', note:'Integrated BS/DO pathway. Maintain GPA → guaranteed ATSU SOMA interview. Unique program for DO-track students. Arizona campus.' },
+];
+
+const acc = document.getElementById('usa-accordions');
+usaData.forEach(u => {
+  const typeColor = u.type === 'BS/MD' ? 'b-green' : u.type === 'BS/DO' ? 'b-teal' : 'b-blue';
+  const div = document.createElement('div');
+  div.className = 'usa-card';
+  div.innerHTML = `
+    <div class="usa-head" onclick="toggleUsa(this)">
+      <div class="usa-num2">${u.n}</div>
+      <div class="usa-name">${u.name}</div>
+      <span class="badge ${typeColor}" style="margin-right:8px">${u.type}</span>
+      <div class="usa-dl">${u.deadline}</div>
+      <div class="usa-arrow">▼</div>
+    </div>
+    <div class="usa-body">
+      <div class="uni-row"><div class="uni-key">Program</div><div class="uni-val">${u.prog}</div></div>
+      <div class="uni-row"><div class="uni-key">Deadline</div><div class="uni-val" style="color:var(--amber);font-weight:600">${u.deadline}</div></div>
+      <div class="uni-row"><div class="uni-key">Apply via</div><div class="uni-val">${u.portal}</div></div>
+      <div class="uni-row"><div class="uni-key">Notes</div><div class="uni-val" style="text-align:left;color:var(--text2)">${u.note}</div></div>
+      <div class="uni-row"><div class="uni-key">Links</div><div class="uni-val"><a href="${u.link}" target="_blank" class="uni-link">University site ↗</a> &nbsp; <a href="${u.apply}" target="_blank" class="uni-link">Apply now ↗</a></div></div>
+    </div>`;
+  acc.appendChild(div);
+});
+
+function toggleUsa(head) {
+  const body = head.nextElementSibling;
+  const arrow = head.querySelector('.usa-arrow');
+  body.classList.toggle('open');
+  arrow.style.transform = body.classList.contains('open') ? 'rotate(180deg)' : '';
+}
+
+// Init progress
+['isat-reg','isat-prep','unsw','monash','utas','wsu','aus-docs','uk','ucat-prep','ca-essay','supp','usa-master','profile-add'].forEach(updateProg);
+updateGlobalProg();
+</script>
+</body>
+</html>
